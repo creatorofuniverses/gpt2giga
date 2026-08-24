@@ -5,6 +5,11 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.0.0/),
 и проект придерживается [Семантического версионирования](https://semver.org/lang/ru/).
 
+## [Unreleased]
+
+### Исправлено
+- **OpenAI streaming compatibility**: `stream_options` принимается для совместимости с OpenAI SDK, но больше не передаётся в GigaChat v1/v2 как неизвестное upstream-поле.
+
 ## [0.3.0] - 2026-08-03
 
 ### Добавлено

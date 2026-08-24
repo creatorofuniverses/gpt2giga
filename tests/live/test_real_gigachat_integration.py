@@ -288,6 +288,7 @@ def test_live_openai_chat_completion_stream(
             "messages": [{"role": "user", "content": _prompt("OpenAI stream")}],
             "max_tokens": 64,
             "stream": True,
+            "stream_options": {"include_usage": True},
             "temperature": 0,
         },
     ) as response:

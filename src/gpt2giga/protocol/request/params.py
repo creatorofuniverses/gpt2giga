@@ -40,6 +40,7 @@ OPENAI_ACCEPTED_IGNORED_PARAMS = frozenset(
         "seed",
         "service_tier",
         "store",
+        "stream_options",
         "top_logprobs",
         "truncation",
         "user",

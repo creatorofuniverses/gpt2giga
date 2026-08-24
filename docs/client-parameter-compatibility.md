@@ -116,11 +116,16 @@ accepted and ignored where they are classified.
 
 Unsupported optional OpenAI parameters are accepted and ignored. Examples:
 `logprobs`, `top_logprobs`, `logit_bias`, audio output, `prediction`,
-`web_search_options`, built-in tools outside GigaChat v2 mode, `n > 1`,
+`web_search_options`, `stream_options`, built-in tools outside GigaChat v2 mode, `n > 1`,
 `parallel_tool_calls=true`, stored completions requests, `conversation`, and
 `previous_response_id` in Responses v1 mode. `/chat/completions` v1
 remains a supported compatibility route, but new tool/built-in-tool
 capabilities evolve for GigaChat `v2/chat/completions`.
+
+For Chat Completions, a top-level `stream_options` is OpenAI response-transport
+metadata. It is accepted so clients may request `include_usage`, but it is not
+forwarded to either the GigaChat v1 or v2 request model. Streaming response usage
+remains determined by the GigaChat response and gpt2giga's OpenAI response adapter.
 
 ## Anthropic body parameters
 

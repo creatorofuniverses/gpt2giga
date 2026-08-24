@@ -5,6 +5,11 @@ All notable changes to the gpt2giga project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **OpenAI streaming compatibility**: `stream_options` is accepted for OpenAI SDK compatibility but is no longer forwarded to GigaChat v1/v2 as an unknown upstream field.
+
 ## [0.3.0] - 2026-08-03
 
 ### Added

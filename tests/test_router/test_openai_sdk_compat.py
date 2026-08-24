@@ -116,9 +116,13 @@ def test_openai_sdk_chat_completions_streaming_create():
         model="GigaChat",
         messages=[{"role": "user", "content": "hello"}],
         stream=True,
+        stream_options={"include_usage": True},
     )
 
     assert "".join(chunk.choices[0].delta.content or "" for chunk in stream) == "ok"
+    upstream_payload = app.state.gigachat_client.chat_payloads[-1]
+    assert "stream_options" not in upstream_payload
+    assert "additional_fields" not in upstream_payload
 
 
 def test_openai_sdk_responses_create():

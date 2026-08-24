@@ -186,7 +186,7 @@ GPT2GIGA_RUN_GEMINI_SMOKE=1 GPT2GIGA_LIVE_ENV_FILE=.env.live uv run pytest tests
 
 Typical fields that are accepted and ignored:
 
-- OpenAI metadata and fine-tuning parameters: `user`, `metadata`, `service_tier`, `seed`, `prompt_cache_key`, `logprobs`, `top_logprobs`, `logit_bias`, `prediction`, `web_search_options`, `n > 1`, `parallel_tool_calls=true`;
+- OpenAI metadata and fine-tuning parameters: `user`, `metadata`, `service_tier`, `seed`, `prompt_cache_key`, `logprobs`, `top_logprobs`, `logit_bias`, `prediction`, `web_search_options`, `stream_options`, `n > 1`, `parallel_tool_calls=true`;
 - Optional Anthropic fields: `metadata`, `service_tier`, `top_k`, `container`, `context_management`, `mcp_servers`, unsupported provider tools, citations, unsupported document/file content blocks. Compatible provider tools (`web_search*`, `web_fetch*`, `code_execution*`) are mapped to GigaChat v2 built-in tools unless `GPT2GIGA_DISABLE_BUILTIN_TOOL_MAPPING=True`.
 - Optional Gemini fields: `safetySettings`, `cachedContent`, `serviceTier`, ignored `generationConfig` controls such as `candidateCount`/`topK`/`responseModalities`, and unsupported non-function tools are accepted and kept for diagnostics, but not applied by GigaChat. Compatible Gemini provider tools are mapped to GigaChat v2 built-in tools: `googleSearch` / `googleSearchRetrieval` -> `web_search`, `urlContext` -> `url_content_extraction`, `codeExecution` -> `code_interpreter`, unless `GPT2GIGA_DISABLE_BUILTIN_TOOL_MAPPING=True`; the full mapping is described in [Built-in tools](builtin-tools.md). Unsupported `responseMimeType` values and `responseSchema` without `application/json` are rejected.
 

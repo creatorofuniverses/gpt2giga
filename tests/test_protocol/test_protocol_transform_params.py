@@ -356,6 +356,47 @@ def test_transform_common_parameters_maps_unknown_sdk_style_extra_to_additional_
     assert "custom_flag" not in out
 
 
+def test_transform_chat_parameters_drops_openai_stream_options_before_passthrough():
+    """OpenAI stream metadata must never become a GigaChat request field."""
+    cfg = ProxyConfig()
+    rt = RequestTransformer(cfg, logger=logger)
+
+    out = rt.transform_chat_parameters(
+        {
+            "model": "gpt-x",
+            "messages": [],
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+    )
+
+    assert "stream_options" not in out
+    assert "additional_fields" not in out
+
+
+@pytest.mark.asyncio
+async def test_prepare_chat_drops_stream_options_from_v1_and_v2_upstream_models():
+    """Both GigaChat request builders must omit OpenAI-only stream metadata."""
+    cfg = ProxyConfig(gigachat={"model": "GigaChat"})
+    rt = RequestTransformer(cfg, logger=logger)
+
+    def openai_payload():
+        return {
+            "model": "gpt-x",
+            "messages": [{"role": "user", "content": "hello"}],
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+
+    v1_request = await rt.prepare_chat(openai_payload())
+    v2_request = await rt.prepare_chat_completion(openai_payload())
+    v2_payload = v2_request.model_dump(exclude_none=True, by_alias=True)
+
+    for upstream_payload in (v1_request, v2_payload):
+        assert "stream_options" not in upstream_payload
+        assert "stream_options" not in upstream_payload.get("additional_fields", {})
+
+
 def test_transform_common_parameters_merges_sdk_and_literal_extra_body():
     cfg = ProxyConfig()
     rt = RequestTransformer(cfg, logger=logger)
